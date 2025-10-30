@@ -45,6 +45,10 @@ for (let i = 1; i < 10; i++) {
         })
     );
 }
+
+const buildings = [];
+let activeTile = undefined;
+
 function animate() {
     requestAnimationFrame(animate);
 
@@ -66,6 +70,19 @@ const mouse = {
 window.addEventListener('mousemove', (event) => {
     mouse.x = event.clientX;
     mouse.y = event.clientY;
-});
 
+    for (let i = 0; i < placementTiles.length; i++){
+        const tile = placementTiles[i];
+    }
+        placementTiles.forEach(tile => {
+            if (
+                mouse.x > this.position.x &&
+                mouse.x < this.position.x + this.size &&
+                mouse.y > this.position.y &&
+                mouse.y < this.position.y + this.size
+            ) {
+                activeTile = tile;
+            }
+        });
+});
 animate();

@@ -17,6 +17,9 @@ class PlacementTile {
             mouse.y > this.position.y &&
             mouse.y < this.position.y + this.size) {
             console.log('colliding');
+            this.color = 'white';
+        } else {
+            this.color = 'rgba(255, 255, 255, 0.15)';
         }
     }
 }
@@ -57,5 +60,16 @@ class Enemy {
             this.waypointIndex < waypoints.length - 1) {
             this.waypointIndex++;
         }
+    }
+}
+
+class Building {
+    constructor ({position = { x: 0, y: 0}}){
+        this.position = position;
+    }
+
+    draw() {
+        c.fillStyle = 'blue';
+        c.fillRect(this.position.x, this.position.y, 64, 64);
     }
 }
