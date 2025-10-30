@@ -60,6 +60,13 @@ function animate() {
     placementTiles.forEach(tile => {
         tile.update(mouse);
     });
+
+    buildings.forEach(building => {
+        building.draw();
+        building.projectiles.forEach(projectile => {
+            projectile.draw();
+        });
+    });
 }
 
 const mouse = {
@@ -67,22 +74,35 @@ const mouse = {
     y: undefined
 }
 
+canvas.addEventListener('click', (event) => {
+    if (activeTile && !activeTile.isOccupied) {
+        buildings.push(new Building({
+            position: {
+                x: activeTile.position.x,
+                y: activeTile.position.y
+            }
+        }))
+        activeTile.isOccupied = true;
+    }
+});
+
 window.addEventListener('mousemove', (event) => {
     mouse.x = event.clientX;
     mouse.y = event.clientY;
 
-    for (let i = 0; i < placementTiles.length; i++){
+    activeTile = undefined;
+    for (let i = 0; i < placementTiles.length; i++) {
         const tile = placementTiles[i];
+        if (
+            mouse.x > tile.position.x &&
+            mouse.x < tile.position.x + tile.size &&
+            mouse.y > tile.position.y &&
+            mouse.y < tile.position.y + tile.size
+        ) {
+            activeTile = tile;
+            break;
+        }
     }
-        placementTiles.forEach(tile => {
-            if (
-                mouse.x > this.position.x &&
-                mouse.x < this.position.x + this.size &&
-                mouse.y > this.position.y &&
-                mouse.y < this.position.y + this.size
-            ) {
-                activeTile = tile;
-            }
-        });
+
 });
 animate();
